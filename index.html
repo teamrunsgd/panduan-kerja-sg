@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panduan Kerja Sah Singapura — Team RunSGD Digital</title>
+  <style>
+    :root {
+      --bg: #090f1d;
+      --surface: #111b30;
+      --surface-2: #16233d;
+      --border: #253659;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --gold: #eab308;
+      --gold-hover: #facc15;
+      --ok: #34d399;
+      --warn: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 26px 18px 112px; }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #fde047;
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    h1 { font-size: clamp(28px, 5.5vw, 42px); line-height: 1.16; margin: 14px 0 12px; }
+    h2 { font-size: 21px; margin: 0 0 12px; line-height: 1.3; }
+    p { margin: 0 0 12px; color: var(--muted); }
+    .lead { font-size: 17px; color: #e2e8f0; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 20px;
+      overflow: hidden;
+    }
+
+    /* Dream Sell */
+    .dream-card {
+      background: linear-gradient(155deg, #132240, #0e182e);
+      border: 1px solid rgba(250, 204, 21, 0.38);
+    }
+    .dream-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fde047;
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 14px 0;
+    }
+    @media (min-width: 620px) {
+      .compare-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .compare-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .compare-box.highlight {
+      border-color: rgba(250, 204, 21, 0.5);
+      background: rgba(234, 179, 8, 0.08);
+    }
+    .compare-label { font-size: 12px; color: #94a3b8; font-weight: 700; }
+    .compare-amt { font-size: 28px; font-weight: 900; color: var(--text); margin: 4px 0; }
+    .compare-box.highlight .compare-amt { color: #fde047; }
+    .compare-note { font-size: 13px; color: var(--muted); margin: 0; }
+    .dream-points {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: #e2e8f0;
+      font-size: 14.5px;
+    }
+    .dream-points li { margin-bottom: 6px; }
+    .dream-disclaimer {
+      font-size: 12px;
+      color: #94a3b8;
+      margin: 12px 0 0;
+    }
+
+    .mockup,
+    .section-img {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .mockup { margin-top: 16px; }
+    .section-img { margin: 14px 0; }
+
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: var(--gold);
+      color: #090f1d;
+      font-weight: 800;
+      font-size: 17px;
+      padding: 15px 20px;
+      border-radius: 12px;
+      margin-top: 16px;
+    }
+    .btn:hover { background: var(--gold-hover); }
+    .meta { text-align: center; font-size: 13px; color: #94a3b8; margin-top: 8px; }
+    .mod-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+    @media (min-width: 620px) { .mod-grid { grid-template-columns: 1fr 1fr; } }
+    .mod {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .mod strong { display: block; color: #fde047; font-size: 14px; margin-bottom: 4px; }
+
+    /* Carousel Maklum Balas Manual */
+    .testi-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .testi-header h2 { margin: 0; }
+    .testi-nav { display: flex; gap: 8px; }
+    .nav-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .nav-btn:hover {
+      background: var(--gold);
+      color: #090f1d;
+      border-color: var(--gold);
+    }
+    .testi-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+    .testi-track::-webkit-scrollbar { display: none; }
+    .testi {
+      flex: 0 0 85%;
+      scroll-snap-align: start;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    @media (min-width: 620px) {
+      .testi { flex: 0 0 calc(50% - 6px); }
+    }
+    .testi p { margin: 0; font-size: 14px; color: #e2e8f0; }
+    .testi-meta { font-size: 12px; color: #fde047; font-weight: 600; }
+
+    .fit-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 620px) { .fit-grid { grid-template-columns: 1fr 1fr; } }
+    .fit-yes { border: 1px solid rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.08); border-radius: 12px; padding: 14px; }
+    .fit-no { border: 1px solid rgba(248, 113, 113, 0.35); background: rgba(248, 113, 113, 0.08); border-radius: 12px; padding: 14px; }
+    .fit-yes h3 { margin: 0 0 6px; color: var(--ok); font-size: 15px; }
+    .fit-no h3 { margin: 0 0 6px; color: var(--warn); font-size: 15px; }
+    details {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    summary { cursor: pointer; font-weight: 700; color: var(--text); }
+    details p { margin: 8px 0 0; font-size: 14px; }
+    .price-wrap { text-align: center; }
+    .old { text-decoration: line-through; color: #94a3b8; font-size: 15px; }
+    .now { font-size: 38px; font-weight: 900; color: #fde047; line-height: 1.1; margin: 4px 0; }
+    .sticky {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: rgba(9, 15, 29, 0.96);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      z-index: 40;
+    }
+    .sticky span { font-size: 14px; font-weight: 700; }
+    .sticky a {
+      text-decoration: none; background: var(--gold); color: #090f1d;
+      font-weight: 800; font-size: 14px; padding: 10px 16px; border-radius: 10px; white-space: nowrap;
+    }
+    .toast {
+      position: fixed;
+      left: 16px;
+      bottom: 74px;
+      max-width: 340px;
+      background: var(--surface);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 12px;
+      padding: 11px 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      font-size: 12.5px;
+      color: #e2e8f0;
+      display: none;
+      z-index: 50;
+    }
+    .toast strong { color: #fde047; display: block; font-size: 12.5px; margin-bottom: 2px; }
+    .toast small { color: #94a3b8; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="pill">TEAM RUNSGD DIGITAL • EDISI PRAKTIKAL</span>
+    <h1>Sebelum Hantar 50 Resume Ke Singapura, Pastikan Anda Tahu Apa Yang HR Sebenarnya Tapis.</h1>
+    <p class="lead">Disusun daripada pengalaman sebenar bekerja dan berurusan dengan ekosistem kerja Singapura — tanpa janji "gaji ajaib" atau orang tengah yang meragukan. Anda dapat peta laluan pas, struktur resume, persediaan temuduga, bajet bulan pertama, dan 6 video ringkas.</p>
+
+    <a class="btn" href="https://toyyibpay.com/Kit-Lengkap-Misi-Gaji-3x-Ganda" target="_blank" rel="noopener">Checkout &amp; Dapatkan Akses — RM 29.90</a>
+    <p class="meta">Pembayaran ToyyibPay • Fail PDF + 6 Video MP4 • Penghantaran e-mel selepas pengesahan</p>
+
+    <!-- Gambar 1: Mockup Utama -->
+    <img class="mockup" src="Gambar%201.jpeg" alt="Mockup Kit Lengkap Misi Gaji 3x Ganda — PDF dan 6 Video MP4" />
+
+    <section class="card">
+      <h2>Kenapa Ramai Yang Baru Mula Masih Terhenti?</h2>
+      <p>Di internet, terlalu banyak nasihat bercanggah — sekejap suruh ikut ejen, sekejap kata ikut jalan pintas. Akibatnya, calon yang layak pun buang masa berbulan-bulan atau terdedah kepada caj pemprosesan yang tidak masuk akal.</p>
+      <p><strong>RM 29.90</strong> bukan untuk membeli "jaminan lulus", tetapi untuk membeli <strong>urutan kerja yang betul</strong> sebelum anda melabur tenaga, masa, dan wang deposit.</p>
+    </section>
+
+    <section class="card dream-card">
+      <h2>Bayangkan Jika Angka Gaji Bulanan Anda Berubah — Tapi Dengan Pelan Yang Masuk Akal</h2>
+      <p>Ramai yang mula berfikir tentang Singapura kerana satu sebab mudah: rasa tertekan bila gaji bulanan habis sebelum hujung bulan, sedangkan komitmen keluarga makin bertambah.</p>
+
+      <!-- Gambar 2: Transformasi Kewangan -->
+      <img class="section-img" src="Gambar%202.jpeg" alt="Transformasi Kewangan: Dari RM 2,000 ke SGD 2,000+" loading="lazy" />
+
+      <div class="compare-grid">
+        <div class="compare-box">
+          <div class="compare-amt">RM 2,000</div>
+          <p class="compare-note">Ruang simpanan sempit selepas sewa, ansuran, dan belanja harian.</p>
+        </div>
+        <div class="compare-box highlight">
+          <div class="compare-amt">SGD 2,000</div>
+          <p class="compare-note">Nilai tukaran kasar boleh kelihatan sekitar 3x ganda di MYR — bergantung kadar semasa.</p>
+        </div>
+      </div>
+
+      <ul class="dream-points">
+        <li><strong>Lebih lega merancang keluarga:</strong> Baki kiriman pulang ke Malaysia terasa lebih bermakna bila disusun ikut bajet.</li>
+        <li><strong>Bina dana kecemasan &amp; modal:</strong> Peluang keluar daripada kitaran "cukup-cukup makan" tanpa bergantung pada hutang.</li>
+        <li><strong>Kunci kejayaan bukan sekadar tukaran:</strong> Kos sewa bilik, tambang, dan makan di Singapura tetap perlu dikira sejak hari pertama.</li>
+      </ul>
+      <p class="dream-disclaimer">Catatan: Contoh angka di atas ialah ilustrasi tujuan &amp; perbandingan skala sahaja — bukan kadar tukaran tetap atau jaminan pendapatan untuk setiap pemohon.</p>
+    </section>
+
+    <section class="card">
+      <h2>Apa Sebenarnya Yang Masuk Dalam Pakej Ini</h2>
+
+      <!-- Gambar 3: 6 Modul Praktikal -->
+      <img class="section-img" src="Gambar%203.jpeg" alt="6 Modul Praktikal: Panduan PDF dan 6 Video MP4" loading="lazy" />
+
+      <div class="mod-grid">
+        <div class="mod"><strong>01. Laluan Pas &amp; Semakan Risiko</strong>Bezakan keperluan asas dan tanda amaran tawaran meragukan.</div>
+        <div class="mod"><strong>02. Permohonan Terus Majikan</strong>Cara menapis saluran rasmi dan menyusun susulan HR.</div>
+        <div class="mod"><strong>03. Templat Resume &amp; Skrip</strong>Format ringkas untuk graduan baharu dan peranan operasi/teknikal.</div>
+        <div class="mod"><strong>04. Persediaan Temuduga</strong>Latihan menjawab soalan ketersediaan, peranan, dan jangkaan gaji.</div>
+        <div class="mod"><strong>05. Bajet Bulan Pertama (SGD)</strong>Anggaran sewa bilik, deposit, tambang, makan, dan dana penampan.</div>
+        <div class="mod"><strong>06. 6 Video Ringkas (MP4)</strong>Ulang kaji pantas di telefon sebelum anda mula menghantar permohonan.</div>
+      </div>
+      <a class="btn" href="https://toyyibpay.com/Kit-Lengkap-Misi-Gaji-3x-Ganda" target="_blank" rel="noopener">Beli Kit Sekarang — RM 29.90</a>
+    </section>
+
+    <section class="card">
+      <div class="testi-header">
+        <h2>Maklum Balas Pembeli</h2>
+        <div class="testi-nav">
+          <button class="nav-btn" id="prevTesti" type="button" aria-label="Sebelum">‹</button>
+          <button class="nav-btn" id="nextTesti" type="button" aria-label="Seterusnya">›</button>
+        </div>
+      </div>
+
+      <div class="testi-track" id="testiTrack">
+        <div class="testi">
+          <p>“Selepas susun semula resume dan ikut urutan susulan HR dalam kit ini, dalam 1 bulan saya mula dapat panggilan temuduga terus dari majikan.”</p>
+          <div class="testi-meta">Hafiz</div>
+        </div>
+        <div class="testi">
+          <p>“Modal awal tak perlu besar melampau kalau tahu saluran betul. Alhamdulillah dapat tawaran majikan sekitar SGD 2,800 selepas tapis syarat pas.”</p>
+          <div class="testi-meta">Farid</div>
+        </div>
+        <div class="testi">
+          <p>“Bahagian bajet awal paling selamatkan saya — terus nampak berapa deposit bilik, tambang, dan simpanan kecemasan yang patut ada sebelum gerak.”</p>
+          <div class="testi-meta">Aina</div>
+        </div>
+        <div class="testi">
+          <p>“Dulu asyik sangkut di portal yang sama. Skrip susulan HR bantu saya bezakan iklan aktif dengan jawatan yang dah tutup.”</p>
+          <div class="testi-meta">Luqman</div>
+        </div>
+        <div class="testi">
+          <p>“Sebagai calon teknikal, format ringkas satu muka surat lebih senang dibaca berbanding CV panjang berjela.”</p>
+          <div class="testi-meta">Syafiq</div>
+        </div>
+        <div class="testi">
+          <p>“Video 6 bahagian tu memang sesuai layan masa ulang-alik. Senang nak ingat poin penting sebelum masuk sesi panggilan.”</p>
+          <div class="testi-meta">Nadia</div>
+        </div>
+        <div class="testi">
+          <p>“Paling penting bagi saya, tiada janji karut. Semak red flag dulu sebelum serah dokumen atau bayar apa-apa caj.”</p>
+          <div class="testi-meta">Azman</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Adakah anda sesuai untuk membeli kit ini?</h2>
+      <div class="fit-grid">
+        <div class="fit-yes">
+          <h3>Sesuai Jika Anda</h3>
+          <p style="margin:0; font-size:14px;">Mahu memohon sendiri secara sah, perlukan rangka kerja tersusun, dan sanggup mengurus bajet awal dengan realistik.</p>
+        </div>
+        <div class="fit-no">
+          <h3>Kurang Sesuai Jika Anda</h3>
+          <p style="margin:0; font-size:14px;">Mencari jaminan kelulusan pas/visa segera atau mahu "lepas tangan" tanpa proses permohonan sebenar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3 Langkah Mudah Selepas Bayaran</h2>
+      <!-- Gambar 4: Cara Terima Akses -->
+      <img class="section-img" src="Gambar%204.jpeg" alt="3 Langkah Mudah Selepas Bayaran di ToyyibPay dan Google Drive" loading="lazy" />
+    </section>
+
+    <section class="card">
+      <h2>Soalan Lazim</h2>
+      <details>
+        <summary>Adakah ini agensi pekerjaan berlesen?</summary>
+        <p>Bukan. Ini ialah kit rujukan kendiri dan panduan proses untuk membantu anda bersedia sebelum memohon.</p>
+      </details>
+      <details>
+        <summary>Bagaimana saya terima fail selepas bayar di ToyyibPay?</summary>
+        <p>Selepas pembayaran disahkan, akses fail digital dihantar melalui aliran e-mel/Google Drive yang ditetapkan. Semak folder Spam atau Promotions jika tidak kelihatan di Inbox.</p>
+      </details>
+      <details>
+        <summary>Sesuai tak untuk lepasan SPM atau pekerja bidang operasi/teknikal?</summary>
+        <p>Ya, rangka resume, semakan risiko, dan bajet awal boleh disesuaikan mengikut peranan. Namun, ia bukan jaminan kelulusan pas kerana keputusan akhir terletak pada majikan dan syarat semasa.</p>
+      </details>
+      <details>
+        <summary>Apa perlu buat kalau pautan Google Drive minta akses atau tak jumpa e-mel?</summary>
+        <p>Pastikan anda log masuk menggunakan alamat e-mel yang sama seperti di resit ToyyibPay dan semak tab Promotions/Spam. Jika masih sangkut, simpan ID transaksi ToyyibPay untuk semakan penghantaran.</p>
+      </details>
+      <details>
+        <summary>Ada caj tersembunyi, langganan bulanan, atau polisi refund?</summary>
+        <p>Tiada caj bulanan — hanya RM 29.90 sekali bayar. Untuk produk digital, tiada pemulangan wang selepas akses dihantar, kecuali ralat teknikal penghantaran yang tidak dapat dipulihkan.</p>
+      </details>
+      <details>
+        <summary>Boleh kongsi fail PDF &amp; 6 video ini dengan rakan?</summary>
+        <p>Tidak digalakkan kerana lesen adalah untuk kegunaan peribadi bagi menjaga keselamatan pautan dan akses pasukan.</p>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Komitmen &amp; Ketelusan</h2>
+      <!-- Gambar 5: Jaminan Telus -->
+      <img class="section-img" src="Gambar%205.jpeg" alt="Jaminan Telus: Tiada Kontrak, Tiada Caj Tersembunyi" loading="lazy" />
+    </section>
+
+    <section class="card price-wrap">
+      <h2>Mula Dengan Rangka Yang Kemas</h2>
+      <div class="old">RM 59.00</div>
+      <div class="now">RM 29.90</div>
+      <p style="font-size:14px;">Sekali bayar • Kegunaan peribadi • Tiada langganan bulanan</p>
+      <a class="btn" href="https://toyyibpay.com/Kit-Lengkap-Misi-Gaji-3x-Ganda" target="_blank" rel="noopener">Dapatkan Panduan Sekarang</a>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <strong id="toastTitle">Aktiviti Checkout (Contoh)</strong>
+    <span id="toastBody">Pesanan RM 29.90 • Penghantaran e-mel/Drive</span><br>
+  </div>
+
+  <div class="sticky">
+    <span>Panduan Kerja Sah SG • RM 29.90</span>
+    <a href="https://toyyibpay.com/Kit-Lengkap-Misi-Gaji-3x-Ganda" target="_blank" rel="noopener">Beli Sekarang</a>
+  </div>
+
+  <script>
+    const track = document.getElementById("testiTrack");
+    const prevBtn = document.getElementById("prevTesti");
+    const nextBtn = document.getElementById("nextTesti");
+
+    const getStep = () => {
+      const card = track.querySelector(".testi");
+      return card ? card.offsetWidth + 12 : 280;
+    };
+
+    nextBtn.addEventListener("click", () => {
+      track.scrollBy({ left: getStep(), behavior: "smooth" });
+    });
+
+    prevBtn.addEventListener("click", () => {
+      track.scrollBy({ left: -getStep(), behavior: "smooth" });
+    });
+
+    const DEMO_NOTIFICATIONS = true;
+    const events = [
+      { title: "Yapxxx@gmail.com • Perak", body: "Membuat pembayaran" },
+      { title: "Haidirxxx@gmail.com • Melaka", body: "Membuat pembayaran" },
+      { title: "Ganeshxx@gmail.com • Perak", body: "Membuat pembayaran" },
+      { title: "Suziantixxx@gmail.com • Pahang", body: "Membuat pembayaran" },
+      { title: "Alexxxx@gmail.com • Johor", body: "Membuat pembayaran" },
+      { title: "Mohdhamkimxxx@gmail.com • Selangor", body: "Membuat pembayaran" },
+      { title: "Marzukixxx@gmail.com • Negeri Sembilan", body: "Membuat pembayaran" },
+      { title: "Thomasxxx@gmail.com • Kuala Lumpur", body: "Membuat pembayaran" },
+      { title: "Danialxxx@gmail.com • Selangor", body: "Membuat pembayaran" },
+      { title: "Asrafxxx@gmail.com • Selangor", body: "Membuat pembayaran" },
+      { title: "Steven@gmail.com • Sarawak", body: "Membuat pembayaran" },
+      { title: "Jamesxxx@gmail.com • Sabah", body: "Membuat pembayaran" },
+      { title: "Nantaxxx@gmail.com • Sarawak", body: "Membuat pembayaran" },
+      { title: "Faridxxx@gmail.com • Kuala Lumpur", body: "Membuat pembayaran" }
+    ];
+    if (DEMO_NOTIFICATIONS) {
+      const el = document.getElementById("toast");
+      const titleEl = document.getElementById("toastTitle");
+      const bodyEl = document.getElementById("toastBody");
+      let i = 0;
+      const show = () => {
+        const item = events[i % events.length];
+        titleEl.textContent = item.title;
+        bodyEl.textContent = item.body;
+        el.style.display = "block";
+        i += 1;
+        setTimeout(() => { el.style.display = "none"; }, 4200);
+      };
+      setTimeout(show, 2500);
+      setInterval(show, 11000);
+    }
+  </script>
+</body>
+</html>
